@@ -1,0 +1,105 @@
+---
+---
+
+<header 
+  class={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out translate-y-0`}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <div class="shrink-0">
+        <div class="text-xl md:text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-gradient">
+          MicroGestor
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:block">
+        <ul class="flex items-center space-x-8">
+          <li>
+            <a href="#features" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium text-sm hover:scale-105 transform">
+              Features
+            </a>
+          </li>
+          <li>
+            <a href="#how-it-works" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium text-sm hover:scale-105 transform">
+              Como funciona
+            </a>
+          </li>
+          <li>
+            <a href="#preview" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium text-sm hover:scale-105 transform">
+              Preview
+            </a>
+          </li>
+          <li>
+            <a href="#faq" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium text-sm hover:scale-105 transform">
+              FAQ
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:scale-105 transform transition-all duration-200 hover:from-blue-700 hover:to-purple-700">
+          Get Started
+        </button>
+      </div>
+
+      <!-- Mobile menu  -->
+      <div class="md:hidden flex items-center space-x-3">
+        <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-xs font-semibold hover:shadow-lg transition-all duration-200">
+          Get Started
+        </button>
+        <button 
+          data-mobile-menu-button
+          class="text-gray-700 hover:text-blue-600 p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu hidden-->
+    <div data-mobile-menu class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md rounded-lg shadow-lg border border-gray-100">
+        <a href="#features" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors duration-200">
+          Features
+        </a>
+        <a href="#how-it-works" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors duration-200">
+          Como funciona
+        </a>
+        <a href="#preview" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors duration-200">
+          Preview
+        </a>
+        <a href="#faq" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors duration-200">
+          FAQ
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  header[data-scrolled="true"] {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(243, 244, 246, 1);
+  }
+
+  header[data-hidden="true"] {
+    transform: translateY(-100%);
+  }
+</style>
