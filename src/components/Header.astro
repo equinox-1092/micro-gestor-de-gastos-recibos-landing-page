@@ -42,7 +42,7 @@ import Logo from './Logo.astro';
 
       <!-- CTA Button -->
       <div class="hidden md:block">
-        <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:scale-105 transform transition-all duration-200 hover:from-blue-700 hover:to-purple-700">
+        <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:scale-105 transform transition-all duration-200 hover:from-blue-700 hover:to-purple-700 cursor-pointer">
           Get Started
         </button>
       </div>
@@ -83,6 +83,62 @@ import Logo from './Logo.astro';
   </div>
 </header>
 
+<script>
+  let ticking = false;
+
+  function updateHeader() {
+    const header = document.querySelector('header');
+    const currentScrollY = window.scrollY;
+    
+    if (!header) return;
+
+    // Determine if scrolled
+    const isScrolled = currentScrollY > 50;
+
+    // Update header classes
+    header.setAttribute('data-scrolled', isScrolled.toString());
+
+    ticking = false;
+  }
+
+  function requestTick() {
+    if (!ticking) {
+      requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  }
+
+  // Initial update
+  updateHeader();
+
+  // Listen for scroll events
+  window.addEventListener('scroll', requestTick, { passive: true });
+
+  // Mobile menu toggle
+  const mobileMenuButton = document.querySelector('[data-mobile-menu-button]');
+  const mobileMenu = document.querySelector('[data-mobile-menu]');
+
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+      // Toggle max-height for smooth animation
+      const menuElement = mobileMenu as HTMLElement;
+      if (menuElement.style.maxHeight && menuElement.style.maxHeight !== '0px') {
+        menuElement.style.maxHeight = '0px';
+      } else {
+        menuElement.style.maxHeight = menuElement.scrollHeight + 'px';
+      }
+    });
+
+    // Close menu when clicking on links
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        (mobileMenu as HTMLElement).style.maxHeight = '0px';
+      });
+    });
+  }
+</script>
+
 <style>
   @keyframes gradient {
     0%, 100% { background-position: 0% 50%; }
@@ -99,9 +155,5 @@ import Logo from './Logo.astro';
     backdrop-filter: blur(12px);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     border-bottom: 1px solid rgba(243, 244, 246, 1);
-  }
-
-  header[data-hidden="true"] {
-    transform: translateY(-100%);
   }
 </style>
