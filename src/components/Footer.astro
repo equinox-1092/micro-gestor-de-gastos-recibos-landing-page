@@ -1,0 +1,132 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="bg-gray-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Brand -->
+      <div class="col-span-1 md:col-span-2">
+        <div class="flex items-center mb-4">
+          <Logo class="w-10 h-10 text-white" />
+          <span class="ml-3 text-2xl font-bold">MicroGestor</span>
+        </div>
+        <p class="text-gray-400 mb-6 max-w-md">
+          La forma más simple de controlar tus gastos diarios. Registra, organiza y entiende a dónde va tu dinero.
+        </p>
+        <!-- Social Links -->
+        <div class="flex space-x-4">
+          <a 
+            href="https://github.com" 
+            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors duration-200"
+            aria-label="GitHub"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 3.619 1.116 4.219 1.645 4.219 1.645 0 0 0 3.131.252c1.119-2.773 2.516-4.464 4.219-1.645 0 0 0-.619-1.645 0-3.131 1.397-2.773 2.516-4.464 4.219-1.645zM12 21.875c-5.852 0-10.594-4.642-10.594-10.594s4.742-10.594 10.594-10.594 10.594 4.742 10.594 10.594-4.742 10.594-10.594 10.594-10.594-4.742-10.594-10.594-10.594z"/>
+            </svg>
+          </a>
+          <a 
+            href="https://linkedin.com" 
+            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors duration-200"
+            aria-label="LinkedIn"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-10.5c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5-.672 1.5-1.5zm-5-3.5c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5-.672 1.5-1.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Producto</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="#features" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Características
+            </a>
+          </li>
+          <li>
+            <a href="#how-it-works" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Cómo funciona
+            </a>
+          </li>
+          <li>
+            <a href="#preview" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Preview
+            </a>
+          </li>
+          <li>
+            <a href="#faq" class="text-gray-400 hover:text-white transition-colors duration-200">
+              FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Account Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Cuenta</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="/login" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Iniciar sesión
+            </a>
+          </li>
+          <li>
+            <a href="/register" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Crear cuenta
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Contacto
+            </a>
+          </li>
+          <li>
+            <a href="/privacy" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Privacidad
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Company Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Empresa</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="#about" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Sobre nosotros
+            </a>
+          </li>
+          <li>
+            <a href="/blog" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Blog
+            </a>
+          </li>
+          <li>
+            <a href="/careers" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Carreras
+            </a>
+          </li>
+          <li>
+            <a href="/support" class="text-gray-400 hover:text-white transition-colors duration-200">
+              Soporte
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="mt-12 pt-8 border-t border-gray-800">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="text-gray-400 text-sm">
+          © 2026  MoneyTracker. Todos los derechos reservados.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
