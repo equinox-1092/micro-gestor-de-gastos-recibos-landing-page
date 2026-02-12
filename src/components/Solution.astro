@@ -3,7 +3,6 @@
 
 <section id="solution" class="py-20 bg-gray-50 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
     <div class="text-center mb-16 animate-on-scroll">
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
         El problema que todos conocemos
@@ -12,10 +11,7 @@
         Controlar las finanzas personales no debería ser complicado
       </p>
     </div>
-
-    <!-- Problem vs Solution -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <!-- Problem Column -->
       <div class="space-y-6 animate-on-scroll" data-delay="0.1">
         <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
           <div class="flex items-start space-x-3">
@@ -30,7 +26,6 @@
             </div>
           </div>
         </div>
-
         <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
           <div class="flex items-start space-x-3">
             <div class="shrink-0">
@@ -44,7 +39,6 @@
             </div>
           </div>
         </div>
-
         <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
           <div class="flex items-start space-x-3">
             <div class="shrink-0">
@@ -59,8 +53,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Solution Column -->
       <div class="space-y-6 animate-on-scroll" data-delay="0.2">
         <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg transform transition-all duration-300 hover:scale-105">
           <div class="flex items-start space-x-3">
@@ -75,7 +67,6 @@
             </div>
           </div>
         </div>
-
         <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg transform transition-all duration-300 hover:scale-105">
           <div class="flex items-start space-x-3">
             <div class="shrink-0">
@@ -89,7 +80,6 @@
             </div>
           </div>
         </div>
-
         <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg transform transition-all duration-300 hover:scale-105">
           <div class="flex items-start space-x-3">
             <div class="shrink-0">
@@ -109,7 +99,6 @@
 </section>
 
 <script>
-  // Animation on scroll
   const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -129,7 +118,6 @@
     });
   }, observerOptions);
 
-  // Observe all elements with animate-on-scroll class
   document.addEventListener('DOMContentLoaded', () => {
     const animatedElements = document.querySelectorAll('.animate-on-scroll');
     animatedElements.forEach(el => {
