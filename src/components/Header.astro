@@ -9,12 +9,13 @@ import Logo from './Logo.astro';
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 md:h-20">
       <div class="shrink-0">
-        <div class="text-xl md:text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-gradient">
-          <Logo class="w-36 h-36" />
+        <div class="flex items-center">
+          <Logo class="w-10 h-10" />
+          <span class="ml-3 text-xl md:text-2xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-gradient">
+            MoneyTracker
+          </span>
         </div>
       </div>
-
-      <!-- Navigation -->
       <nav class="hidden md:block">
         <ul class="flex items-center space-x-8">
           <li>
@@ -39,14 +40,11 @@ import Logo from './Logo.astro';
           </li>
         </ul>
       </nav>
-
-      <!-- CTA Button -->
       <div class="hidden md:block">
         <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:scale-105 transform transition-all duration-200 hover:from-blue-700 hover:to-purple-700 cursor-pointer">
           Get Started
         </button>
       </div>
-
       <!-- Mobile menu  -->
       <div class="md:hidden flex items-center space-x-3">
         <button class="bg-linear-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-xs font-semibold hover:shadow-lg transition-all duration-200">
@@ -62,7 +60,6 @@ import Logo from './Logo.astro';
         </button>
       </div>
     </div>
-
     <!-- Mobile menu hidden-->
     <div data-mobile-menu class="md:hidden hidden">
       <div class="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md rounded-lg shadow-lg border border-gray-100">
@@ -91,11 +88,8 @@ import Logo from './Logo.astro';
     const currentScrollY = window.scrollY;
     
     if (!header) return;
-
-    // Determine if scrolled
     const isScrolled = currentScrollY > 50;
 
-    // Update header classes
     header.setAttribute('data-scrolled', isScrolled.toString());
 
     ticking = false;
@@ -108,19 +102,15 @@ import Logo from './Logo.astro';
     }
   }
 
-  // Initial update
   updateHeader();
 
-  // Listen for scroll events
   window.addEventListener('scroll', requestTick, { passive: true });
 
-  // Mobile menu toggle
   const mobileMenuButton = document.querySelector('[data-mobile-menu-button]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
 
   if (mobileMenuButton && mobileMenu) {
     mobileMenuButton.addEventListener('click', () => {
-      // Toggle max-height for smooth animation
       const menuElement = mobileMenu as HTMLElement;
       if (menuElement.style.maxHeight && menuElement.style.maxHeight !== '0px') {
         menuElement.style.maxHeight = '0px';
@@ -128,8 +118,6 @@ import Logo from './Logo.astro';
         menuElement.style.maxHeight = menuElement.scrollHeight + 'px';
       }
     });
-
-    // Close menu when clicking on links
     const mobileLinks = mobileMenu.querySelectorAll('a');
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
